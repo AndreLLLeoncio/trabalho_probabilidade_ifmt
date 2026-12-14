@@ -2,6 +2,7 @@ import random
 
 from grafico import grafico_comparativo, grafico_moedas
 
+random.seed(42)
 # Quantidades de simulações
 N = [10, 100, 1000, 10000, 100000]
 

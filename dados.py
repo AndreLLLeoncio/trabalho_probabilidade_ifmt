@@ -2,6 +2,8 @@ import random
 
 from grafico import grafico_comparativo, grafico_evolucao
 
+random.seed(42)
+
 # Quantidade de simulações
 N = 100000
 

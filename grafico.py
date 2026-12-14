@@ -4,14 +4,12 @@ import matplotlib.pyplot as plt
 
 PASTA = "graficos"
 
-
 def salvar_e_mostrar(nome_arquivo):
     """Ajusta o layout, salva o gráfico na pasta e exibe na tela."""
     os.makedirs(PASTA, exist_ok=True)
     plt.tight_layout()
     plt.savefig(os.path.join(PASTA, nome_arquivo))
     plt.show()
-
 
 def grafico_comparativo(eventos, valores_teoricos, valores_experimentais,
                         nome_arquivo="grafico_dados.png",
@@ -45,7 +43,6 @@ def grafico_comparativo(eventos, valores_teoricos, valores_experimentais,
 
     salvar_e_mostrar(nome_arquivo)
 
-
 def grafico_evolucao(pontos, evolucao, teoricas):
     """Linhas: evolução das probabilidades dos eventos dos dados."""
     plt.figure(figsize=(10, 6))
@@ -73,7 +70,6 @@ def grafico_evolucao(pontos, evolucao, teoricas):
     plt.grid(True)
 
     salvar_e_mostrar("evolucao_dados.png")
-
 
 def grafico_moedas(quantidades, resultados, probabilidade_teorica):
     """Linha: evolução da probabilidade no lançamento de duas moedas."""
