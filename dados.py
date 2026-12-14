@@ -1,6 +1,6 @@
-
 import random
-import matplotlib.pyplot as plt
+
+from grafico import grafico_comparativo, grafico_evolucao
 
 # Quantidade de simulações
 N = 100000
@@ -76,7 +76,7 @@ for evento in contadores:
     print(f"Probabilidade experimental: {experimental:.4%}")
     print(f"Diferença: {abs(teorica - experimental):.4%}")
 
-# Gráfico comparativo
+# Gráficos
 eventos = ["A", "B", "C", "D"]
 
 valores_teoricos = [teoricas[e] for e in eventos]
@@ -84,61 +84,5 @@ valores_experimentais = [
     contadores[e] / N for e in eventos
 ]
 
-posicoes = range(len(eventos))
-largura = 0.35
-
-plt.figure(figsize=(9, 5))
-
-plt.bar(
-    [p - largura/2 for p in posicoes],
-    valores_teoricos,
-    largura,
-    label="Probabilidade teórica"
-)
-
-plt.bar(
-    [p + largura/2 for p in posicoes],
-    valores_experimentais,
-    largura,
-    label="Probabilidade experimental"
-)
-
-plt.xticks(posicoes, eventos)
-plt.xlabel("Eventos")
-plt.ylabel("Probabilidade")
-plt.title("Comparação das probabilidades dos eventos")
-plt.legend()
-plt.grid(axis="y", alpha=0.3)
-plt.tight_layout()
-
-plt.savefig("graficos/grafico_dados.png")
-plt.show()
-
-# Gráfico de evolução das probabilidades
-plt.figure(figsize=(10, 6))
-
-for evento in eventos:
-
-    plt.plot(
-        pontos,
-        evolucao[evento],
-        marker="o",
-        label=f"Evento {evento}"
-    )
-
-    plt.axhline(
-        y=teoricas[evento],
-        linestyle="--",
-        alpha=0.5
-    )
-
-plt.xscale("log")
-plt.xlabel("Quantidade de simulações")
-plt.ylabel("Probabilidade experimental")
-plt.title("Evolução das probabilidades dos eventos")
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-
-plt.savefig("graficos/evolucao_dados.png")
-plt.show()
+grafico_comparativo(eventos, valores_teoricos, valores_experimentais)
+grafico_evolucao(pontos, evolucao, teoricas)

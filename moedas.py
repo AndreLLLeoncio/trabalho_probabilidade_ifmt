@@ -1,6 +1,6 @@
-
 import random
-import matplotlib.pyplot as plt
+
+from grafico import grafico_moedas
 
 # Quantidades de simulações
 N = [10, 100, 1000, 10000, 100000]
@@ -30,23 +30,4 @@ for i in range(1, max(N) + 1):
         print("-" * 40)
 
 # Gráfico
-plt.figure(figsize=(10, 5))
-
-plt.plot(N, resultados, marker="o",
-         label="Probabilidade experimental")
-
-plt.axhline(y=probabilidade_teorica,
-            color="red", linestyle="--",
-            label="Probabilidade teórica (25%)")
-
-plt.xscale("log")
-plt.xlabel("Quantidade de simulações")
-plt.ylabel("Probabilidade")
-plt.title("Simulação do lançamento de duas moedas")
-
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-
-plt.savefig("graficos/grafico_moedas.png")
-plt.show()
+grafico_moedas(N, resultados, probabilidade_teorica)
