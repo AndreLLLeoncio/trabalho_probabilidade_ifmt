@@ -1,6 +1,6 @@
 import random
 
-from grafico import grafico_moedas
+from grafico import grafico_comparativo, grafico_moedas
 
 # Quantidades de simulações
 N = [10, 100, 1000, 10000, 100000]
@@ -29,5 +29,12 @@ for i in range(1, max(N) + 1):
         print(f"Probabilidade teórica: {probabilidade_teorica:.2%}")
         print("-" * 40)
 
-# Gráfico
+# Gráficos
+grafico_comparativo(
+    ["Duas caras"],
+    [probabilidade_teorica],
+    [resultados[-1]],
+    nome_arquivo="grafico_moedas.png",
+    titulo="Duas moedas: teórico x experimental"
+)
 grafico_moedas(N, resultados, probabilidade_teorica)

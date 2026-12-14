@@ -13,7 +13,9 @@ def salvar_e_mostrar(nome_arquivo):
     plt.show()
 
 
-def grafico_comparativo(eventos, valores_teoricos, valores_experimentais):
+def grafico_comparativo(eventos, valores_teoricos, valores_experimentais,
+                        nome_arquivo="grafico_dados.png",
+                        titulo="Comparação das probabilidades dos eventos"):
     """Barras: probabilidade teórica x experimental de cada evento."""
     posicoes = range(len(eventos))
     largura = 0.35
@@ -37,11 +39,11 @@ def grafico_comparativo(eventos, valores_teoricos, valores_experimentais):
     plt.xticks(posicoes, eventos)
     plt.xlabel("Eventos")
     plt.ylabel("Probabilidade")
-    plt.title("Comparação das probabilidades dos eventos")
+    plt.title(titulo)
     plt.legend()
     plt.grid(axis="y", alpha=0.3)
 
-    salvar_e_mostrar("grafico_dados.png")
+    salvar_e_mostrar(nome_arquivo)
 
 
 def grafico_evolucao(pontos, evolucao, teoricas):
@@ -91,4 +93,4 @@ def grafico_moedas(quantidades, resultados, probabilidade_teorica):
     plt.legend()
     plt.grid(True)
 
-    salvar_e_mostrar("grafico_moedas.png")
+    salvar_e_mostrar("evolucao_moedas.png")
